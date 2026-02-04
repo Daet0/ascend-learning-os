@@ -1,0 +1,186 @@
+{
+  "subject": "Instructional Design and Learning Systems",
+  "topics": [
+    {
+      "topic_name": "Content Normalization",
+      "importance_weight": 0.2,
+      "subtopics": [
+        {
+          "subtopic_name": "Signal Extraction",
+          "concepts": [
+            {
+              "concept_id": "CN-01",
+              "concept_name": "Noise Removal and Relevance Filtering",
+              "explanation": "Strip filler, repetition, ads, and off-topic content while preserving meaning and flow so the remaining material reflects the true learning signal.",
+              "key_points": [
+                "Remove non-instructional content without breaking narrative continuity",
+                "Preserve cause–effect relationships",
+                "Maintain original logical flow"
+              ],
+              "examples": [
+                "Removing sponsor segments from a transcript while keeping the explanation sequence intact"
+              ],
+              "common_mistakes": [
+                "Deleting tangential remarks that actually introduce key definitions",
+                "Breaking the order of steps when compressing text"
+              ],
+              "recommended_game_type": "Puzzle"
+            },
+            {
+              "concept_id": "CN-02",
+              "concept_name": "Subject and Topic Detection",
+              "explanation": "Identify the overarching subject and the primary topics automatically to anchor the knowledge structure.",
+              "key_points": [
+                "Detect subject before segmentation",
+                "Use topic identification to guide structuring",
+                "Allow inference when the input is partial"
+              ],
+              "examples": [
+                "Labeling a mixed transcript as Physics → Mechanics after detecting force and motion terminology"
+              ],
+              "common_mistakes": [
+                "Overfitting to a single keyword and missing the true subject",
+                "Splitting topics before determining the subject"
+              ],
+              "recommended_game_type": "Timed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topic_name": "Knowledge Extraction",
+      "importance_weight": 0.25,
+      "subtopics": [
+        {
+          "subtopic_name": "Concept Classification",
+          "concepts": [
+            {
+              "concept_id": "KE-01",
+              "concept_name": "Core vs Supporting Ideas",
+              "explanation": "Separate non-negotiable concepts from supporting definitions, formulas, and explanations to prioritize learning.",
+              "key_points": [
+                "Core concepts are mandatory knowledge units",
+                "Supporting details clarify or operationalize core concepts",
+                "Classification drives study emphasis"
+              ],
+              "examples": [
+                "Treating Newton's Second Law as core and its unit definitions as supporting"
+              ],
+              "common_mistakes": [
+                "Promoting examples to core concepts",
+                "Burying critical definitions inside supporting details"
+              ],
+              "recommended_game_type": "RPG"
+            },
+            {
+              "concept_id": "KE-02",
+              "concept_name": "Procedures and Misconceptions",
+              "explanation": "Extract step-by-step methods and common traps to support mastery and error correction.",
+              "key_points": [
+                "Procedures must be explicit and ordered",
+                "Misconceptions should be clearly labeled",
+                "Exam patterns are flagged when evident"
+              ],
+              "examples": [
+                "Listing the steps of solving quadratic equations and noting sign errors as a misconception"
+              ],
+              "common_mistakes": [
+                "Combining multiple procedures into one sequence",
+                "Omitting misconceptions due to lack of explicit mention"
+              ],
+              "recommended_game_type": "Puzzle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topic_name": "Knowledge Graph Construction",
+      "importance_weight": 0.25,
+      "subtopics": [
+        {
+          "subtopic_name": "Hierarchical Modeling",
+          "concepts": [
+            {
+              "concept_id": "KG-01",
+              "concept_name": "Subject-to-Concept Hierarchy",
+              "explanation": "Organize learning content from subject to atomic concepts with explanations, key points, examples, and mistakes.",
+              "key_points": [
+                "Use subject → topic → subtopic → concept hierarchy",
+                "Concepts must be atomic and reusable",
+                "Attach explanation, key points, examples, and mistakes"
+              ],
+              "examples": [
+                "Biology → Cell Biology → Membranes → Osmosis with a concise explanation and example"
+              ],
+              "common_mistakes": [
+                "Creating vague, overlapping concepts",
+                "Embedding multiple ideas in a single node"
+              ],
+              "recommended_game_type": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topic_name": "Game Conversion Logic",
+      "importance_weight": 0.2,
+      "subtopics": [
+        {
+          "subtopic_name": "Game Mapping",
+          "concepts": [
+            {
+              "concept_id": "GC-01",
+              "concept_name": "Game Type Selection",
+              "explanation": "Choose a game format aligned to concept type: RPG for facts/procedures, Puzzle for misconceptions or ordering, Timed for fluency, Boss for synthesis.",
+              "key_points": [
+                "Each concept maps to a single best-fit game type",
+                "Games teach while testing",
+                "Difficulty should scale and explain on failure"
+              ],
+              "examples": [
+                "Using a Boss Fight to integrate multiple physics laws in a single problem scenario"
+              ],
+              "common_mistakes": [
+                "Using Timed mode for complex reasoning tasks",
+                "Punishing exploration instead of explaining errors"
+              ],
+              "recommended_game_type": "Boss"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topic_name": "Output Specification",
+      "importance_weight": 0.1,
+      "subtopics": [
+        {
+          "subtopic_name": "Deterministic JSON Output",
+          "concepts": [
+            {
+              "concept_id": "OS-01",
+              "concept_name": "Strict Schema Compliance",
+              "explanation": "Return a single JSON object that follows the required schema to ensure compatibility with downstream systems.",
+              "key_points": [
+                "No markdown or commentary",
+                "Use consistent fields and types",
+                "Produce reusable, deterministic output"
+              ],
+              "examples": [
+                "Emitting a topic list with importance_weight and nested subtopics"
+              ],
+              "common_mistakes": [
+                "Adding explanatory text outside the JSON",
+                "Returning multiple JSON objects"
+              ],
+              "recommended_game_type": "Timed"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
